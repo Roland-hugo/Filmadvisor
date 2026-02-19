@@ -1,7 +1,7 @@
 import sqlite3
 
 # Connexion à la base SQLite
-conn = sqlite3.connect("movies.db")
+conn = sqlite3.connect("films.db")
 cursor = conn.cursor()
 
 def menu():
@@ -45,14 +45,14 @@ def menu():
         choix = input("Choisis une option (1-4) : ")
 
         if choix == "1":
-            cursor.execute("SELECT title, popularity FROM movies ORDER BY popularity DESC LIMIT 5")
+            cursor.execute("SELECT title, popularity FROM films ORDER BY popularity DESC LIMIT 5")
             results = cursor.fetchall()
             print("\nTop 5 films les plus populaires :")
             for row in results:
                 print(f"{row[0]} (Popularité : {row[1]})")
 
         elif choix == "2":
-            cursor.execute("SELECT title, vote_average FROM movies ORDER BY vote_average DESC LIMIT 5")
+            cursor.execute("SELECT title, vote_average FROM films ORDER BY vote_average DESC LIMIT 5")
             results = cursor.fetchall()
             print("\nTop 5 films les mieux notés :")
             for row in results:
@@ -60,7 +60,7 @@ def menu():
 
         elif choix == "3":
             titre = input("Tape le titre du film : ")
-            cursor.execute("SELECT title, release_date, vote_average FROM movies WHERE title LIKE ?", ('%'+titre+'%',))
+            cursor.execute("SELECT title, release_date, vote_average FROM films WHERE title LIKE ?", ('%'+titre+'%',))
             results = cursor.fetchall()
             if results:
                 print("\nRésultats de la recherche :")
