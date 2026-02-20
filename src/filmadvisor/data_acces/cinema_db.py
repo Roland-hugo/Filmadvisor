@@ -2,8 +2,7 @@ import requests
 import sqlite3
 import os
 
-API_KEY = "92c9213880b8e363d724245ea701aa1b" 
-DB_PATH = "films.db"
+
 
 # Supprime l'ancienne base si elle existe
 if os.path.exists(DB_PATH):
