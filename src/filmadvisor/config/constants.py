@@ -8,7 +8,7 @@ DB_PATH = os.path.join(DATA_PATH, "films.db")
 
 # URL de l'API et langue
 API_BASE_URL = "https://api.themoviedb.org/3"
-LANGUAGE = "fr"
+LANGUAGE = "en"
 
 # Valeur par défaut pour le nombre de pages à télécharger
 NB_PAGES_DEFAULT = 50
