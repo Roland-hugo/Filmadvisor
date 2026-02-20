@@ -1,13 +1,11 @@
-from filmadvisor.runners.cinema_menu import menu
-from filmadvisor.data_access.cinema_db import create_db_if_needed
+from data_acces import create_db_if_needed, create_db, fetch_movies, insert_movies
 
 def main():
-    
-    # Crée la DB si elle n'existe pas
     create_db_if_needed()
-
-    # Lance le menu interactif
-    menu()
+    conn, cursor = create_db()
+    movies = fetch_movies()
+    insert_movies(cursor, conn, movies)
+    conn.close()
 
 if __name__ == "__main__":
     main()
