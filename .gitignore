@@ -72,7 +72,7 @@ __pycache__/
 *.log
 
 # Database
-#src/filmadvisor/data/films.db
+src/filmadvisor/data/films.db
 
 # System files
 .DS_Store
