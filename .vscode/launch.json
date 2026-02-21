@@ -3,7 +3,7 @@
     "configurations": [
         {
             "name": "RUN FilmAdvisor",
-            "type": "python",
+            "type": "debugpy",
             "request": "launch",
             "module": "__main__",
             "cwd": "${workspaceFolder}/src/filmadvisor",

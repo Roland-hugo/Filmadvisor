@@ -1,6 +1,6 @@
 import sqlite3
 import os
-from .tables.films_table import CREATE_TABLE_FILMS
+from .tables.movies_tables import CREATE_TABLE_FILMS
 from filmadvisor.config.constants import DB_PATH
 
 def create_db():
