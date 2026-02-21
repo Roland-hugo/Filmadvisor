@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "RUN FilmAdvisor",
+            "type": "python",
+            "request": "launch",
+            "module": "__main__",
+            "cwd": "${workspaceFolder}/src/filmadvisor",
+            "envFile": "${workspaceFolder}/.env",
+            "justMyCode": true,
+            "args": []
+        }
+    ]
+}
