@@ -11,10 +11,14 @@ class AppSettings(BaseSettings):
     # Clé API
     API_KEY: SecretStr
 
-    # Nombre de pages à télécharger (modifiable dans .env)
+    # Nombre de pages (modifiable dans .env)
     NB_PAGES: int = 50
 
-    LANGUAGE: str = "en"       
+    LANGUAGE: str = "en"
 
 # Crée l’instance à utiliser dans le projet
 app_settings = AppSettings()
+
+API_KEY = app_settings.API_KEY.get_secret_value()
+NB_PAGES = app_settings.NB_PAGES
+LANGUAGE = app_settings.LANGUAGE

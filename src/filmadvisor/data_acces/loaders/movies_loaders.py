@@ -1,5 +1,5 @@
 import requests
-from filmadvisor.config.constants import API_KEY, NB_PAGES, LANGUAGE
+from filmadvisor.config.settings import API_KEY, NB_PAGES, LANGUAGE
 
 def fetch_movies(api_key=API_KEY, nb_pages=NB_PAGES, language=LANGUAGE):
     all_movies = []
@@ -7,6 +7,12 @@ def fetch_movies(api_key=API_KEY, nb_pages=NB_PAGES, language=LANGUAGE):
         print(f"Téléchargement page {page}...")
         url = f"https://api.themoviedb.org/3/movie/popular?api_key={api_key}&language={language}&page={page}"
         response = requests.get(url)
+
+        # petit garde-fou (optionnel mais utile)
+        if response.status_code != 200:
+            print("Erreur HTTP :", response.status_code, response.text)
+            break
+
         data = response.json()
         if "results" not in data:
             print("Erreur API :", data)

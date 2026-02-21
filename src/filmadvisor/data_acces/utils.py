@@ -4,7 +4,9 @@ from .tables.movies_tables import CREATE_TABLE_FILMS
 from filmadvisor.config.constants import DB_PATH
 
 def create_db():
-    """Crée la DB et retourne connexion + curseur"""
+    """
+    Crée la DB et retourne la connexion + le curseur.
+    """
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -13,7 +15,9 @@ def create_db():
     return conn, cursor
 
 def create_db_if_needed():
-    """Crée la DB si elle n'existe pas"""
+    """
+    Crée la DB si elle n'existe pas.
+    """
     if not os.path.exists(DB_PATH):
         print("Base non trouvée, création de la DB...")
         conn, cursor = create_db()
