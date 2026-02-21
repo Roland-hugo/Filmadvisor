@@ -1,0 +1,20 @@
+[tool.poetry]
+name = "filmadvisor"
+version = "0.1.0"
+description = "Movie data collection and analysis using TMDB API and SQLite"
+authors = ["samuel.sidoli@etudiant.univ-reims.fr","manel.benhamma@etudiant.univ-reims.fr","rim.el-majidi-el-alaoui1@etudiant.univ-reims.fr","hugo.roland@etudiant.univ-reims.fr","miki.paagalua--henry@etudiant.univ-reims.fr"]
+packages = [{ include = "filmadvisor", from = "src" }]
+readme = "README.md"
+
+[[tool.poetry.source]]
+name = "public"
+url = "https://pypi.org/simple"
+priority = "primary"
+
+[tool.poetry.dependencies]
+python = ">=3.14,<3.15"
+numpy = "2.4.1"
+pandas = "3.0.0"
+pydantic = "2.12.5"
+pydantic-settings = "2.12.0"
+requests = "^2.32.0"
