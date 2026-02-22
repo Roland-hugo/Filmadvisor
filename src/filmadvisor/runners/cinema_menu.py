@@ -11,11 +11,8 @@ def menu():
     # Connexion à la DB
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
-
-    # Accueil
-    print("Bienvenue à vous, je suis le prompt interactif qui va répondre à vos questions sur le cinéma :) ")
-    
-    # Prénom
+   
+    #Prénom
     nom = input("Quel est ton prénom ? ")
     if nom.lower() == "samuel":
         print(f"Salut {nom} !")
