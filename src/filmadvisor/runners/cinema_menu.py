@@ -1,24 +1,23 @@
-import sqlite3
-from filmadvisor.config.constants import DB_PATH
-from filmadvisor.data_acces.utils import create_db_if_needed
+from filmadvisor.data_acces.utils import create_db_if_needed, get_conn
+
 
 def menu():
-    """Menu interactif pour interroger la DB cinéma"""
-    
-    # Crée la DB si nécessaire
+    """Menu interactif pour interroger la DB cinéma (PostgreSQL)"""
+
+    # Crée la table si nécessaire
     create_db_if_needed()
 
-    # Connexion à la DB
-    conn = sqlite3.connect(DB_PATH)
+    # Connexion à la DB (PostgreSQL)
+    conn = get_conn()
     cursor = conn.cursor()
-   
-    #Prénom
+
+    # Prénom
     nom = input("Quel est ton prénom ? ")
     if nom.lower() == "samuel":
         print(f"Salut {nom} !")
     else:
         print(f"Bonjour {nom}, ravi de te rencontrer !")
-    
+
     # Âge
     while True:
         age = input("Quel âge as-tu ? ")
@@ -36,8 +35,8 @@ def menu():
                 print("Hmm… tu n'es pas Humain.")
         except ValueError:
             print("Hmm… ça n’a pas l’air d’être un nombre valide.")
-            
-    print("Maintenant que je te connais un peu mieux parlons cinéma !!")      
+
+    print("Maintenant que je te connais un peu mieux parlons cinéma !!")
 
     # Menu principal
     while True:
@@ -66,7 +65,7 @@ def menu():
         elif choix == "3":
             titre = input("Tape le titre du film : ")
             cursor.execute(
-                "SELECT title, release_date, vote_average FROM films WHERE title LIKE ?",
+                "SELECT title, release_date, vote_average FROM films WHERE title ILIKE %s",
                 ('%' + titre + '%',)
             )
             results = cursor.fetchall()
@@ -83,6 +82,5 @@ def menu():
         else:
             print("Option invalide, réessaie.")
 
-    # Fermer la connexion
+    cursor.close()
     conn.close()
-
