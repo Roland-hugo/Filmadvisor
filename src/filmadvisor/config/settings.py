@@ -5,10 +5,11 @@ class AppSettings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
-        case_sensitive=True
+        case_sensitive=True,
+        extra="ignore",  
     )
 
-    # Clé API
+    # Clé API (TMDB)
     API_KEY: SecretStr
 
     # Nombre de pages (modifiable dans .env)
@@ -16,7 +17,8 @@ class AppSettings(BaseSettings):
 
     LANGUAGE: str = "en"
 
-# Crée l’instance à utiliser dans le projet
+
+# Instance globale
 app_settings = AppSettings()
 
 API_KEY = app_settings.API_KEY.get_secret_value()

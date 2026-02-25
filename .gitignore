@@ -14,13 +14,13 @@ mlruns/
 .env.*
 .env*
 .env.helpers
-.venv/
 env/
-venv/
 ENV/
 env.bak/
 venv.bak/
 venv*/
+.venv/
+venv/
 
 # Distribution / packaging
 .Python
@@ -77,3 +77,7 @@ src/filmadvisor/data/films.db
 # System files
 .DS_Store
 Thumbs.db
+
+#container
+
+devcontainer_backup/
