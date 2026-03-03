@@ -1,9 +1,10 @@
 from filmadvisor.data_acces.utils import create_db_if_needed, create_db
 from filmadvisor.data_acces.loaders.movies_loaders import insert_movies, fetch_movies
-from filmadvisor.runners.cinema_menu import menu
+from filmadvisor.runners.menu import menu
 
 
 def main():
+    
     # Création de la table si elle n'existe pas
     create_db_if_needed()
 
