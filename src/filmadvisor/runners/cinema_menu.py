@@ -1,86 +1,41 @@
-from filmadvisor.data_acces.utils import create_db_if_needed, get_conn
+from filmadvisor.data_acces.utils import get_conn, create_db_if_needed
+#from filmadvisor.features.top import show_top_popular, show_top_rated
+#from filmadvisor.features.search import search_by_title
+#from filmadvisor.filter_menu import filter_menu
+#from filmadvisor.features.analytics import analytics_menu
+#from filmadvisor.features.random import random_suggestion
 
 
 def menu():
-    """Menu interactif pour interroger la DB cinéma (PostgreSQL)"""
 
-    # Crée la table si nécessaire
-    create_db_if_needed()
-
-    # Connexion à la DB (PostgreSQL)
-    conn = get_conn()
+    create_db_if_needed()   
+    conn = get_conn()       
     cursor = conn.cursor()
 
-    # Prénom
-    nom = input("Quel est ton prénom ? ")
-    if nom.lower() == "samuel":
-        print(f"Salut {nom} !")
-    else:
-        print(f"Bonjour {nom}, ravi de te rencontrer !")
+    try:
+        while True:
+            print("\n" + "=" * 40)
+            print("FILM ADVISOR - MENU PRINCIPAL")
+            print("=" * 40)
+            print("1. Classement ")
+            print("2. Rechercher un film par titre")
+            print("3. Filtres avancés")
+            print("4. Analyses & statistiques")
+            print("5. Suggestion aléatoire")
+            print("0. Quitter")
 
-    # Âge
-    while True:
-        age = input("Quel âge as-tu ? ")
-        try:
-            age = int(age)
-            if age < 1:
-                print("Reviens quand tu seras né(e)")
-            elif 0 < age < 18:
-                print("Tu es jeune et plein d'énergie !")
+            choix = input("Choisis une option : ").strip()
+
+            if choix == "1":
+                filter_menu(cursor)
+
+            elif choix == "0":
+                print("Au revoir")
                 break
-            elif 18 <= age < 120:
-                print("Super ! L'expérience est ton atout.")
-                break
+
             else:
-                print("Hmm… tu n'es pas Humain.")
-        except ValueError:
-            print("Hmm… ça n’a pas l’air d’être un nombre valide.")
+                print("❌ Option invalide, merci de choisir un numéro valide.")
 
-    print("Maintenant que je te connais un peu mieux parlons cinéma !!")
-
-    # Menu principal
-    while True:
-        print("\n--- Menu Cinéma ---")
-        print("1. Voir les 5 films les plus populaires")
-        print("2. Voir les 5 films les mieux notés")
-        print("3. Rechercher un film par titre")
-        print("4. Quitter")
-
-        choix = input("Choisis une option (1-4) : ")
-
-        if choix == "1":
-            cursor.execute("SELECT title, popularity FROM films ORDER BY popularity DESC LIMIT 5")
-            results = cursor.fetchall()
-            print("\nTop 5 films les plus populaires :")
-            for row in results:
-                print(f"{row[0]} (Popularité : {row[1]})")
-
-        elif choix == "2":
-            cursor.execute("SELECT title, vote_average FROM films ORDER BY vote_average DESC LIMIT 5")
-            results = cursor.fetchall()
-            print("\nTop 5 films les mieux notés :")
-            for row in results:
-                print(f"{row[0]} (Note : {row[1]})")
-
-        elif choix == "3":
-            titre = input("Tape le titre du film : ")
-            cursor.execute(
-                "SELECT title, release_date, vote_average FROM films WHERE title ILIKE %s",
-                ('%' + titre + '%',)
-            )
-            results = cursor.fetchall()
-            if results:
-                print("\nRésultats de la recherche :")
-                for row in results:
-                    print(f"{row[0]} - Sortie : {row[1]} - Note : {row[2]}")
-            else:
-                print("Aucun film trouvé.")
-
-        elif choix == "4":
-            print("Au revoir !")
-            break
-        else:
-            print("Option invalide, réessaie.")
-
-    cursor.close()
-    conn.close()
+    finally:
+        cursor.close()
+        conn.close()
