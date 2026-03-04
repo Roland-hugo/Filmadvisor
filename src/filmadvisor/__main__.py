@@ -4,7 +4,7 @@ from filmadvisor.runners.menu import menu
 
 
 def main():
-    
+
     # Création de la table si elle n'existe pas
     create_db_if_needed()
 
