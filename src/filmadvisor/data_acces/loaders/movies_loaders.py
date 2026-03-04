@@ -1,45 +1,78 @@
+import time
 import requests
 from filmadvisor.config.settings import API_KEY, NB_PAGES, LANGUAGE
 from filmadvisor.config.constants import API_BASE_URL
 
 
 def fetch_movies(nb_pages: int | None = None):
-    
     pages = nb_pages if nb_pages is not None else NB_PAGES
     all_movies = []
 
     url = f"{API_BASE_URL}/movie/popular"
 
     for page in range(1, pages + 1):
-        params = {
-            "api_key": API_KEY,
-            "language": LANGUAGE,
-            "page": page,
-        }
-
+        params = {"api_key": API_KEY, "language": LANGUAGE, "page": page}
         r = requests.get(url, params=params, timeout=20)
         r.raise_for_status()
         data = r.json()
-
-        results = data.get("results", [])
-        all_movies.extend(results)
+        all_movies.extend(data.get("results", []))
 
     return all_movies
 
 
-def insert_movies(cursor, conn, movies):
-    for movie in movies:
-        release_date = movie.get("release_date")
-        if not release_date:  # couvre "" et None
-            release_date = None
+def fetch_movie_details(movie_id: int) -> dict:
+    
+    url = f"{API_BASE_URL}/movie/{movie_id}"
+    params = {"api_key": API_KEY, "language": LANGUAGE}
+    r = requests.get(url, params=params, timeout=20)
+    r.raise_for_status()
+    return r.json()
 
-        vote_average = movie.get("vote_average")
-        if vote_average is None:
-            vote_average = 0.0
 
-        popularity = movie.get("popularity")
-        if popularity is None:
-            popularity = 0.0
+def _to_none_if_zero(value):
+    
+    if value is None:
+        return None
+    try:
+        v = int(value)
+    except Exception:
+        return None
+    return None if v == 0 else v
+
+
+def _genres_to_text(details: dict) -> str | None:
+    
+    genres = details.get("genres") or []
+    names = [g.get("name") for g in genres if g.get("name")]
+    return ", ".join(names) if names else None
+
+
+def insert_movies(cursor, conn, movies, *, sleep_seconds: float = 0.25):
+    
+    for i, movie in enumerate(movies, start=1):
+        movie_id = movie.get("id")
+        if movie_id is None:
+            continue
+
+       
+        title = movie.get("title")
+
+        release_date = movie.get("release_date") or None
+        vote_average = movie.get("vote_average")  # float
+        popularity = movie.get("popularity")      # float
+
+        
+        try:
+            details = fetch_movie_details(movie_id)
+        except Exception as e:
+            # On ne bloque pas tout si un film échoue
+            print(f"[WARN] details failed for id={movie_id}: {e}")
+            details = {}
+
+        runtime = _to_none_if_zero(details.get("runtime"))
+        budget = _to_none_if_zero(details.get("budget"))
+        revenue = _to_none_if_zero(details.get("revenue"))
+        genres_text = _genres_to_text(details)
 
         cursor.execute(
             """
@@ -57,17 +90,23 @@ def insert_movies(cursor, conn, movies):
               genres = EXCLUDED.genres;
             """,
             (
-                movie.get("id"),
-                movie.get("title"),
-                release_date,              
+                movie_id,
+                title,
+                release_date,
                 vote_average,
                 popularity,
-                movie.get("budget", 0),
-                movie.get("revenue", 0),
-                movie.get("runtime", 0),
-                str(movie.get("genre_ids", [])),
+                budget,
+                revenue,
+                runtime,
+                genres_text,
             ),
         )
+
+        if i % 50 == 0:
+            conn.commit()
+            print(f"Inserted/updated: {i}")
+
+        time.sleep(sleep_seconds)
 
     conn.commit()
     cursor.execute("SELECT COUNT(*) FROM films")

@@ -1,10 +1,6 @@
 from filmadvisor.data_acces.utils import get_conn, create_db_if_needed
 from filmadvisor.runners.search_by_title.movies_search_by_title import search_by_title
-#from filmadvisor.features.top import show_top_popular, show_top_rated
-#from filmadvisor.filter_menu import filter_menu
-#from filmadvisor.features.analytics import analytics_menu
-#from filmadvisor.features.random import random_suggestion
-
+from filmadvisor.runners.rankings_basic.rankings_basic_menu import rankings_basic_menu
 
 def menu():
 
@@ -17,7 +13,7 @@ def menu():
             print("\n" + "=" * 40)
             print("FILM ADVISOR - MAIN MENU")
             print("=" * 40)
-            print("1. Classement ")
+            print("1. Rankings Basic ")
             print("2. Search movies by title")
             print("3. Filtres avancés")
             print("4. Analyses & statistiques")
@@ -27,6 +23,9 @@ def menu():
             choix = input("Choose an option (0-5): ").strip()
 
             if choix == "1":
+                rankings_basic_menu(cursor)
+
+            elif choix == "2":
                 search_by_title(cursor)
 
             elif choix == "0":
