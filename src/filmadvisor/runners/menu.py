@@ -1,6 +1,9 @@
 from filmadvisor.data_acces.utils import get_conn, create_db_if_needed
 from filmadvisor.runners.search_by_title.movies_search_by_title import search_by_title
 from filmadvisor.runners.rankings_basic.rankings_basic_menu import rankings_basic_menu
+from filmadvisor.runners.random_movie_suggestion.random_movie_suggestion import random_movie_suggestion
+
+
 
 def menu():
 
