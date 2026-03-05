@@ -1,15 +1,16 @@
 import random
 
-def random_movie_suggestion(cursor):
+class RandomMovieSuggestion:
 
-    cursor.execute("SELECT title FROM films")
-    films = cursor.fetchall()
+    def __init__(self, cursor):
+        self.cursor = cursor
 
-    if not films:
-        print("No movies available.")
-        return
+    def get_random_movie(self):
+        self.cursor.execute("SELECT title FROM films")
+        films = self.cursor.fetchall()
 
-    movie = random.choice(films)
+        if not films:
+            return None
 
-    print("\nRandom movie suggestion:")
-    print(movie[0])
+        movie = random.choice(films)
+        return movie[0]

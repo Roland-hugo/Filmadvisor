@@ -1,7 +1,7 @@
 from filmadvisor.data_acces.utils import get_conn, create_db_if_needed
 from filmadvisor.runners.search_by_title.movies_search_by_title import search_by_title
 from filmadvisor.runners.rankings_basic.rankings_basic_menu import rankings_basic_menu
-from filmadvisor.runners.random_movie_suggestion.random_movie_suggestion import random_movie_suggestion
+from filmadvisor.runners.random_movie_suggestion.random_movie_suggestion import RandomMovieSuggestion
 from filmadvisor.runners.filters.filters_menu import filters_menu
 
 def menu():
@@ -34,7 +34,16 @@ def menu():
                 filters_menu(cursor)
 
             elif choix == "5":
-                random_movie_suggestion(cursor)
+
+                service = RandomMovieSuggestion(cursor)
+
+                movie = service.get_random_movie()
+
+                if movie:
+                    print("\nRandom movie suggestion:")
+                    print(movie)
+                else:
+                    print("No movies available.")   
 
             elif choix == "0":
                 print("Goodbye !")
