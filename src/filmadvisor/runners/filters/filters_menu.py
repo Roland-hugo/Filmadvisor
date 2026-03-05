@@ -1,6 +1,7 @@
 from filmadvisor.runners.filters.filters_repository import search_films
 from filmadvisor.runners.filters.filters_builder import FilmFilters
 from filmadvisor.runners.filters.printing import print_films_table
+import sys 
 
 
 def _show_current_filters(f: FilmFilters):
@@ -40,9 +41,7 @@ def filters_menu(cursor):
     f = FilmFilters()
 
     while True:
-        print("\n" + "=" * 40)
-        print("FILTERS MENU")
-        print("=" * 40)
+        print("\n --- FILTERS MENU ---")
 
         _show_current_filters(f)
 
@@ -58,7 +57,8 @@ def filters_menu(cursor):
         print("9. Pagination (limit/offset)")
         print("10. Reset all filters")
         print("11. Run search")
-        print("0. Back")
+        print("12. Back")
+        print("0. Quit")
 
         choice = input("Choice: ").strip()
 
@@ -122,8 +122,11 @@ def filters_menu(cursor):
             elif nav == "p":
                 f.offset = max(0, f.offset - f.limit)
 
-        elif choice == "0":
+        elif choice == "12":
             break
+
+        elif choice == "0":
+            sys.exit("Goodbye ! ")
 
         else:
             print("Invalid choice.")

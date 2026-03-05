@@ -22,7 +22,7 @@ def rankings_basic_menu(cursor) -> None:
         print("4. Worst rated movies")
         print("5. Longest movies")
         print("6. Shortest movies")
-        print("7. Return")
+        print("7. Back")
         print("0. Quit")
 
         choice = input("Choose an option (0-7): ").strip()
