@@ -1,5 +1,5 @@
 from filmadvisor.runners.filters.filters_repository import search_films
-from filmadvisor.runners.filters.models import FilmFilters
+from filmadvisor.runners.filters.filters_builder import FilmFilters
 from filmadvisor.runners.filters.printing import print_films_table
 
 
