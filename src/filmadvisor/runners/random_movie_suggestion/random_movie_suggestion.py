@@ -1,7 +1,15 @@
 import random
 
-def random_movie_sugestion(films):
+def random_movie_suggestion(cursor):
+
+    cursor.execute("SELECT title FROM films")
+    films = cursor.fetchall()
+
     if not films:
-        return "No movies available."
-    else:
-        return random.choice(films)
+        print("No movies available.")
+        return
+
+    movie = random.choice(films)
+
+    print("\nRandom movie suggestion:")
+    print(movie[0])

@@ -2,8 +2,7 @@ from filmadvisor.data_acces.utils import get_conn, create_db_if_needed
 from filmadvisor.runners.search_by_title.movies_search_by_title import search_by_title
 from filmadvisor.runners.rankings_basic.rankings_basic_menu import rankings_basic_menu
 from filmadvisor.runners.random_movie_suggestion.random_movie_suggestion import random_movie_suggestion
-
-
+from filmadvisor.runners.filters.filters_menu import filters_menu
 
 def menu():
 
@@ -30,6 +29,12 @@ def menu():
 
             elif choix == "2":
                 search_by_title(cursor)
+
+            elif choix == "3":
+                filters_menu(cursor)
+
+            elif choix == "5":
+                random_movie_suggestion(cursor)
 
             elif choix == "0":
                 print("Goodbye !")

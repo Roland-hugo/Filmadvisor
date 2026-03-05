@@ -13,7 +13,7 @@ def main():
 
     # Vérifie si la table contient déjà des films
     cursor.execute("SELECT COUNT(*) FROM films")
-    nb_films = cursor.fetchone()[0]
+    nb_films = cursor.fetchone()[0]    
 
     if nb_films == 0:
         print("Base vide, téléchargement des films...")
