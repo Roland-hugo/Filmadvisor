@@ -1,93 +1,296 @@
-# Projet SEP0803
+# 🎬 FilmAdvisor 🎬
 
+![python](https://img.shields.io/badge/python-3.14-blue)
+![postgres](https://img.shields.io/badge/postgres-16-blue)
+![poetry](https://img.shields.io/badge/dependency-poetry-blue)
+![CLI](https://img.shields.io/badge/interface-CLI-green)
+![status](https://img.shields.io/badge/status-stable-success)
+![project](https://img.shields.io/badge/project-university-orange)
 
+---
 
-## Getting started
+## **Overview**
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+**FilmAdvisor** is a command-line movie assistant that helps you explore a movie database through **rankings**, **search**, and **advanced filters**. The application can automatically populate its database using **The Movie Database (TMDB)** API, so you always start with a fresh and realistic dataset.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Unlike a simple “top popular / top rated” list, FilmAdvisor is designed to support real decision-making: it lets you compare movies based on objective fields (rating, popularity, runtime, release date, genres), and it provides a structured navigation experience via a clean CLI menu.
 
-## Add your files
+FilmAdvisor is a **command-line application (CLI)** built with **Python**, powered by a **PostgreSQL** database, and structured around a **modular runner architecture**.
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+---
+
+# **✨ Features**
+
+### 🏆 Rankings
+- **Top rated** movies (based on `vote_average`)
+- **Most popular** movies (based on `popularity`)
+- Clean output formatting for quick decision-making
+
+### 🔎 Search
+- **Search movies by title** (partial matches supported)
+- Display movie details from the database
+
+### 🧰 Advanced Filters
+Filter movies by:
+
+- **Genre(s)**
+- **Runtime**
+- **Release date / period**
+- **Minimum rating**
+- Combine filters for refined selections
+
+### 🎲 Random Suggestion
+Pick a **random movie suggestion** from the database.
+
+### 📊 Analytics & Statistics (planned)
+Future analytics may include:
+
+- **Hype vs Quality analysis**
+- **Hidden Gems / Hype Traps**
+- **Trends by year or decade**
+- **Genre reports**
+- **ROI / Profitability analysis**
+
+---
+
+# **Getting Started**
+
+## **Prerequisites**
+
+- Python **3.14**
+- PostgreSQL **16**
+- **Poetry (recommended)** or **pip + venv**
+- A **TMDB API key**
+
+---
+
+# **Setup**
+
+### **Step 1 — Clone the repository**
+
+```bash
+git clone https://gitlab-mi.univ-reims.fr/el-m0080/projet-sep0803.git
+cd projet-sep0803
+```
+
+---
+
+### **Step 2 — Create the `.env` file**
+
+Create a `.env` file at the root of the project.
+
+⚠️ **Do NOT commit this file.**
 
 ```
-cd existing_repo
-git remote add origin https://gitlab-mi.univ-reims.fr/el-m0080/projet-sep0803.git
-git branch -M main
-git push -uf origin main
+API_KEY=your_tmdb_api_key_here
+LANGUAGE=en
+NB_PAGES=50
+
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=filmadvisor
+DB_USER=postgres
+DB_PASSWORD=your_password
 ```
 
-## Integrate with your tools
+---
 
-* [Set up project integrations](https://gitlab-mi.univ-reims.fr/el-m0080/projet-sep0803/-/settings/integrations)
+# **Installation**
 
-## Collaborate with your team
+## **Option 1 — Installation with Poetry (recommended)**
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### **Step 3 — Install dependencies**
 
-## Test and Deploy
+```bash
+poetry install
+```
 
-Use the built-in continuous integration in GitLab.
+### **Step 4 — Launch the application**
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+```bash
+poetry run python -m filmadvisor
+```
 
-***
+---
 
-# Editing this README
+## **Option 2 — Installation with pip + venv**
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### **Step 3 — Create a virtual environment**
 
-## Suggestions for a good README
+Windows PowerShell
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+```bash
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-## Name
-Choose a self-explaining name for your project.
+### **Step 4 — Install dependencies**
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```bash
+pip install -r requirements.txt
+pip install -e .
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### **Step 5 — Launch  the application**
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+```bash
+python -m filmadvisor
+```
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+# **Running the Project**
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### **Method 1 — Run via terminal**
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```bash
+python -m filmadvisor
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+---
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### **Method 2 — Run directly via VS Code**
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+You can run the program from:
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```
+src/filmadvisor/__main__.py
+```
 
-## License
-For open source projects, say how it is licensed.
+Steps:
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+1. Open the file in **VS Code**
+2. Click **Run Python File**
+3. Run it in the **integrated terminal**
+
+This ensures the CLI works correctly with `input()`.
+
+---
+
+# **CLI Usage**
+
+When you launch the application, the main menu appears:
+
+```
+1. Rankings Basic
+2. Search movies by title
+3. Advanced filters
+4. Analyses & statistics
+5. Random suggestion
+0. Quit
+```
+
+Select an option by typing the corresponding number.
+
+---
+
+# **Project Structure**
+
+```
+projet-sep0803/
+├── src/filmadvisor/
+│
+│   ├── __main__.py
+│   ├── __init__.py
+│
+│   ├── config/
+│   │   ├── constants.py
+│   │   └── settings.py
+│
+│   ├── data_acces/
+│   │   ├── utils.py
+│   │
+│   │   ├── loaders/
+│   │   │   └── movies_loaders.py
+│   │
+│   │   ├── schemas/
+│   │   │   └── movies_schemas.py
+│   │
+│   │   └── tables/
+│   │       └── movies_tables.py
+│
+│   └── runners/
+│
+│       ├── menu.py
+│
+│       ├── rankings_basic/
+│       │   └── rankings_basic_menu.py
+│
+│       ├── search_by_title/
+│       │   └── movies_search_by_title.py
+│
+│       ├── filters/
+│       │   ├── filters_menu.py
+│       │   ├── filters_builder.py
+│       │   ├── filters_repository.py
+│       │   └── printing.py
+│
+│       └── random_movie_suggestion/
+│           └── random_movie_suggestion.py
+│
+├── pyproject.toml
+├── requirements.txt
+├── .pre-commit-config.yaml
+└── README.md
+```
+
+---
+
+# **Data**
+
+FilmAdvisor stores movies in a PostgreSQL table named **films**.
+
+| Column | Type | Description |
+|------|------|------|
+| id | int | TMDB movie ID |
+| title | text | Movie title |
+| release_date | date/text | Release date |
+| vote_average | float | Rating score |
+| popularity | float | Popularity score |
+| budget | int | Movie budget |
+| revenue | int | Movie revenue |
+| runtime | int | Runtime in minutes |
+| genres | text | Genres |
+
+---
+
+# **Variables Description**
+
+| Variable | Description |
+|------|------|
+| vote_average | Movie quality indicator |
+| popularity | Hype indicator |
+| runtime | Runtime recommendation |
+| genres | Movie category |
+| budget, revenue | Used for ROI analytics |
+
+---
+
+# **Authors**
+
+This project was developed as part of the **Management de projets digitaux** course at  
+**Université de Reims Champagne-Ardenne (2025-2026).**
+
+Contributors:
+
+- Samuel SIDOLI  
+- Manel BENHAMMA  
+- Rim EL-MAJIDI-EL-ALAOUI  
+- Hugo RONALD  
+- Miki PAAGALUA HENRY  
+
+---
+
+# **Notes**
+
+- Never commit `.env`
+- Ensure **PostgreSQL is running**
+- Provide `.env.example` when sharing the project
+
+---
+
+# **License**
+
+This project is developed for **educational purposes**.
+
+The code may be reused for academic purposes.
