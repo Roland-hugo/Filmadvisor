@@ -225,6 +225,11 @@ projet-sep0803/
 │       │   ├── filters_repository.py
 │       │   └── printing.py
 │
+│       ├── statistical_analytics/
+│       │   ├── analytics_menu.py
+│       │   ├── analytics_printing.py
+│       │   └── analytics_repository.py
+│
 │       └── random_movie_suggestion/
 │           └── random_movie_suggestion.py
 │
