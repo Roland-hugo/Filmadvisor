@@ -103,24 +103,38 @@ def filters_menu(cursor):
 
         elif choice == "11":
 
-            sort_by = input(
-                "Sort by (popularity, vote_average, release_date, revenue, budget, runtime): "
-            ).strip() or "popularity"
+            print("\nSort by:")
+            print("1. Popularity")
+            print("2. Vote average")
+            print("3. Release date")
+            print("4. Revenue")
+            print("5. Budget")
+            print("6. Runtime")
 
-            sort_dir = input("Sort direction (ASC/DESC): ").strip().upper() or "DESC"
-            if sort_dir not in ("ASC", "DESC"):
-                sort_dir = "DESC"
+            sort_choice = input("Choose (1-6): ").strip()
+
+            sort_map = {
+                "1": "popularity",
+                "2": "vote_average",
+                "3": "release_date",
+                "4": "revenue",
+                "5": "budget",
+                "6": "runtime",
+            }
+
+            sort_by = sort_map.get(sort_choice, "popularity")
+
+
+            print("\nSort direction:")
+            print("1. Descending")
+            print("2. Ascending")
+
+            dir_choice = input("Choose (1-2): ").strip()
+
+            sort_dir = "ASC" if dir_choice == "2" else "DESC"   
 
             rows = search_films(cursor, f, sort_by=sort_by, sort_dir=sort_dir)
             print_films_table(rows)
-
-            nav = input("n = next page, p = previous page, other = return: ").strip().lower()
-
-            if nav == "n":
-                f.offset += f.limit
-
-            elif nav == "p":
-                f.offset = max(0, f.offset - f.limit)
 
         elif choice == "12":
             break

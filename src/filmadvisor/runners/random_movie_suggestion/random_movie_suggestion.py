@@ -13,4 +13,4 @@ class RandomMovieSuggestion:
             return None
 
         movie = random.choice(films)
-        return movie[0:5]
+        return movie 

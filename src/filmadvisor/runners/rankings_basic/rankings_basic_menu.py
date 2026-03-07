@@ -2,9 +2,8 @@ from __future__ import annotations
 from typing import Any, Callable
 import sys
 
-def rankings_basic_menu(cursor) -> None:
 
-    
+def rankings_basic_menu(cursor) -> None:
     actions: dict[str, Callable[[Any, int], None]] = {
         "1": show_newest,
         "2": show_oldest,
@@ -28,8 +27,8 @@ def rankings_basic_menu(cursor) -> None:
         choice = input("Choose an option (0-7): ").strip()
 
         if choice == "0":
-            sys.exit("Goodbye ! ")
-       
+            sys.exit("Goodbye !")
+
         if choice == "7":
             return
 
@@ -58,6 +57,7 @@ def _ask_top_n(default: int = 10, min_n: int = 1, max_n: int = 100) -> int:
         except ValueError:
             print("Invalid number. Try again.")
 
+
 def _print_rows(rows: list[tuple[Any, ...]], title: str, metric_name: str) -> None:
     print("\n" + "-" * 80)
     print(title)
@@ -67,16 +67,25 @@ def _print_rows(rows: list[tuple[Any, ...]], title: str, metric_name: str) -> No
         print("No results.")
         return
 
-    for i, (fid, name, rdate, metric) in enumerate(rows, start=1):
-        rdate_str = str(rdate) if rdate is not None else "-"
-        metric_str = "-" if metric is None else metric
-        print(f"{i:>2}. [{fid}] {name} | {rdate_str} | {metric_name}={metric_str}")
+    for i, (title_film, release_date, vote_average, runtime, genres) in enumerate(rows, start=1):
+        release_date_str = str(release_date) if release_date is not None else "-"
+        vote_average_str = str(vote_average) if vote_average is not None else "-"
+        runtime_str = f"{runtime} min" if runtime is not None else "-"
+        genres_str = genres if genres is not None else "-"
+
+        print(
+            f"{i:>2}. {title_film} | "
+            f"release_date={release_date_str} | "
+            f"vote_average={vote_average_str} | "
+            f"runtime={runtime_str} | "
+            f"genres={genres_str}"
+        )
 
 
 def show_newest(cursor, n: int = 10) -> None:
     cursor.execute(
-         """
-        SELECT id, title, release_date, release_date
+        """
+        SELECT title, release_date, vote_average, runtime, genres
         FROM films
         WHERE release_date IS NOT NULL
         AND release_date <= CURRENT_DATE
@@ -91,7 +100,7 @@ def show_newest(cursor, n: int = 10) -> None:
 def show_oldest(cursor, n: int = 10) -> None:
     cursor.execute(
         """
-        SELECT id, title, release_date, release_date
+        SELECT title, release_date, vote_average, runtime, genres
         FROM films
         WHERE release_date IS NOT NULL
         ORDER BY release_date ASC, id ASC
@@ -105,7 +114,7 @@ def show_oldest(cursor, n: int = 10) -> None:
 def show_best_rated(cursor, n: int = 10) -> None:
     cursor.execute(
         """
-        SELECT id, title, release_date, vote_average
+        SELECT title, release_date, vote_average, runtime, genres
         FROM films
         WHERE vote_average IS NOT NULL
         ORDER BY vote_average DESC NULLS LAST, id ASC
@@ -119,7 +128,7 @@ def show_best_rated(cursor, n: int = 10) -> None:
 def show_worst_rated(cursor, n: int = 10) -> None:
     cursor.execute(
         """
-        SELECT id, title, release_date, vote_average
+        SELECT title, release_date, vote_average, runtime, genres
         FROM films
         WHERE vote_average IS NOT NULL
         ORDER BY vote_average ASC NULLS LAST, id ASC
@@ -131,9 +140,9 @@ def show_worst_rated(cursor, n: int = 10) -> None:
 
 
 def show_longest(cursor, n: int = 10) -> None:
-   cursor.execute(
+    cursor.execute(
         """
-        SELECT id, title, release_date, runtime
+        SELECT title, release_date, vote_average, runtime, genres
         FROM films
         WHERE runtime IS NOT NULL
         AND runtime > 0
@@ -142,13 +151,13 @@ def show_longest(cursor, n: int = 10) -> None:
         """,
         (n,),
     )
-   _print_rows(cursor.fetchall(), f"Top {n} - Longest movies", "runtime")
+    _print_rows(cursor.fetchall(), f"Top {n} - Longest movies", "runtime")
 
 
 def show_shortest(cursor, n: int = 10) -> None:
     cursor.execute(
         """
-        SELECT id, title, release_date, runtime
+        SELECT title, release_date, vote_average, runtime, genres
         FROM films
         WHERE runtime IS NOT NULL
         AND runtime > 0

@@ -16,10 +16,10 @@ def menu():
             print("FILM ADVISOR - MAIN MENU")
             print("=" * 40)
             print("1. Rankings Basic ")
-            print("2. Search movies by title")
-            print("3. Filtres avancés")
+            print("2. Search Movies by title")
+            print("3. Advanced Filters")
             print("4. Analyses & statistiques")
-            print("5. Suggestion aléatoire")
+            print("5. Random Suggestion ")
             print("0. Quit")
 
             choix = input("Choose an option (0-5): ").strip()
@@ -41,7 +41,7 @@ def menu():
 
                 if movie:
                     print("\nRandom movie suggestion:")
-                    print(movie)
+                    print(f"{movie[0]} - Release: {movie[1]} - Rating: {movie[2]} - Runtime: {movie[3]} - Genres: {movie[4]}")
                 else:
                     print("No movies available.")   
 
