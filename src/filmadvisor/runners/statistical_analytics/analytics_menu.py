@@ -8,9 +8,8 @@ def analytics_menu():
         print("3. Average budget")
         print("4. Average revenue")
         print("5. Movies count by year")
-        print("6. Top rated movies")
-        print("7. Most popular movies")
-        print("8. Back")
+        print("6. Most popular movies")
+        print("7. Back")
         print("0. Quit")
 
         choice = input("Choose an option (0-8): ").strip()
