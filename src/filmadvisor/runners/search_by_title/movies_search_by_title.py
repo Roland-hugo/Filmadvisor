@@ -6,7 +6,7 @@ def search_by_title(cursor):
 
         print("\n--- Movie Search ---")
         print("1. Search movie by title")
-        print("2. Return")
+        print("2. Back")
         print("0. Quit")
 
         choice = input("Choose an option (0-2): ")
@@ -15,7 +15,7 @@ def search_by_title(cursor):
             title = input("Enter the movie title: ")
 
             cursor.execute(
-                "SELECT title, release_date, vote_average FROM films WHERE title ILIKE %s",
+                "SELECT title, release_date, vote_average, runtime, genres FROM films WHERE title ILIKE %s",
                 ('%' + title + '%',)
             )
 
@@ -24,7 +24,7 @@ def search_by_title(cursor):
             if results:
                 print("\nSearch results:")
                 for row in results:
-                    print(f"{row[0]} - Release: {row[1]} - Rating: {row[2]}")
+                    print(f"{row[0]} - Release: {row[1]} - Rating: {row[2]} - Runtime: {row[3]} - Genres: {row[4]}")
             else:
                 print("No movie found.")
 
