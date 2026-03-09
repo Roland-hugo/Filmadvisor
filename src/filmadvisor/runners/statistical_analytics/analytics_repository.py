@@ -103,3 +103,22 @@ def get_most_popular_movies(limit=10):
     cur.close()
     conn.close()
     return results
+
+def get_best_roi(limit=10):
+    conn = get_conn()
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT title, release_date, budget, revenue,
+               ROUND(((revenue - budget)::numeric / budget), 2) AS roi
+        FROM films
+        WHERE budget IS NOT NULL
+          AND revenue IS NOT NULL
+          AND budget > 0
+          AND revenue > 0
+        ORDER BY roi DESC
+        LIMIT %s;
+    """, (limit,))
+    results = cur.fetchall()
+    cur.close()
+    conn.close()
+    return results
