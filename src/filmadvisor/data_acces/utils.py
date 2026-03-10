@@ -1,7 +1,9 @@
 import os
 from dotenv import load_dotenv
-import psycopg  # psycopg v3 (dans le container)
-from .tables.movies_tables import CREATE_TABLE_FILMS  # doit être du SQL compatible Postgres
+import psycopg  
+from .tables.movies_tables import CREATE_TABLE_FILMS  
+
+
 
 load_dotenv()
 
