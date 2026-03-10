@@ -65,7 +65,7 @@ def insert_movies(cursor, conn, movies, *, sleep_seconds: float = 0.25):
         try:
             details = fetch_movie_details(movie_id)
         except Exception as e:
-            # On ne bloque pas tout si un film échoue
+            # We don't block everything if one movie fails
             print(f"[WARN] details failed for id={movie_id}: {e}")
             details = {}
 
@@ -110,4 +110,4 @@ def insert_movies(cursor, conn, movies, *, sleep_seconds: float = 0.25):
 
     conn.commit()
     cursor.execute("SELECT COUNT(*) FROM films")
-    print("Nombre total de films dans la base :", cursor.fetchone()[0])
+    print("Total number of films in the database :", cursor.fetchone()[0])

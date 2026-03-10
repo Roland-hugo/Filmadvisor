@@ -18,7 +18,7 @@ def get_conn():
 
 def create_db():
     """
-    S'assure que la table existe et retourne conn + cursor.
+    Makes sure that the table exists et returns conn + cursor.
     """
     conn = get_conn()
     cursor = conn.cursor()
@@ -28,7 +28,7 @@ def create_db():
 
 def create_db_if_needed():
     """
-    En PostgreSQL, on ne teste pas un fichier. On teste si la table existe.
+    In PostgreSQL, we don't test a file. We test if the table exists.
     """
     conn = get_conn()
     cursor = conn.cursor()
@@ -41,11 +41,11 @@ def create_db_if_needed():
     """)
     exists = cursor.fetchone()[0]
     if not exists:
-        print("Table films non trouvée, création...")
+        print("Table films not found, creation...")
         cursor.execute(CREATE_TABLE_FILMS)
         conn.commit()
-        print("Table films créée.")
+        print("Table films created.")
     else:
-        print("Table films déjà existante.")
+        print("Table films already exists.")
     cursor.close()
     conn.close()

@@ -9,16 +9,16 @@ class AppSettings(BaseSettings):
         extra="ignore",  
     )
 
-    # Clé API (TMDB)
+    # Key API (TMDB)
     API_KEY: SecretStr
 
-    # Nombre de pages (modifiable dans .env)
+    # Number of pages (can be modified in .env)
     NB_PAGES: int = 50
 
     LANGUAGE: str = "en"
 
 
-# Instance globale
+# Global instance
 app_settings = AppSettings()
 
 API_KEY = app_settings.API_KEY.get_secret_value()
