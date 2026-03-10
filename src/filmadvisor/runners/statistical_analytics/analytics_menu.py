@@ -8,6 +8,8 @@ from filmadvisor.runners.statistical_analytics.analytics_repository import (
     get_movies_count_by_year,
     get_most_popular_movies,
     get_best_roi,
+    get_top_revenue_movies,
+    get_hype_traps,
 )
 
 from filmadvisor.runners.statistical_analytics.analytics_printing import (
@@ -15,6 +17,9 @@ from filmadvisor.runners.statistical_analytics.analytics_printing import (
     print_movies_count_by_year,
     print_most_popular_movies,
     print_roi_movies,
+    print_top_revenue_movies,
+    print_top_revenue_movies,
+    print_hype_traps,
 )
 
 
@@ -28,10 +33,12 @@ def analytics_menu(cursor):
         print("5. Movies count by year")
         print("6. Most popular movies")
         print("7. Best ROI movies")
-        print("8. Back")
+        print("8. Top revenue movies")
+        print("9. Hype traps")
+        print("10. Back")
         print("0. Quit")
 
-        choice = input("Choose an option (0-8): ").strip()
+        choice = input("Choose an option (0-10): ").strip()
 
         if choice == "1":
             result = get_average_vote(cursor)
@@ -62,6 +69,14 @@ def analytics_menu(cursor):
             print_roi_movies(results)
 
         elif choice == "8":
+              results = get_top_revenue_movies(cursor)
+              print_top_revenue_movies(results)
+
+        elif choice == "9": 
+              results = get_hype_traps(cursor)
+              print_hype_traps(results)
+
+        elif choice == "10":
             return
 
         elif choice == "0":

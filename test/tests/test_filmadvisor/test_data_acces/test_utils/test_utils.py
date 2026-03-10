@@ -47,7 +47,7 @@ def test_create_db_if_needed_table_exists(monkeypatch, capsys):
     mock_conn.commit.assert_not_called()
 
     out = capsys.readouterr().out
-    assert "Table films déjà existante" in out
+    assert "Table films already exists." in out
 
 
 def test_create_db_if_needed_table_missing(monkeypatch, capsys):
@@ -66,4 +66,4 @@ def test_create_db_if_needed_table_missing(monkeypatch, capsys):
     mock_conn.commit.assert_called_once()
 
     out = capsys.readouterr().out
-    assert "Table films créée" in out
+    assert "Table films created." in out
