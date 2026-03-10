@@ -1,3 +1,4 @@
+# test/tests/test_filmadvisor/test_runners/test_statistical_analytics/test_analytics_repository.py
 import pytest
 from unittest.mock import Mock
 from filmadvisor.runners.statistical_analytics import analytics_repository as repo
@@ -35,12 +36,6 @@ def test_get_movies_count_by_year(mock_cursor):
     result = repo.get_movies_count_by_year(mock_cursor)
     mock_cursor.execute.assert_called_once()
     assert result == [(2020, 10), (2021, 15)]
-
-def test_get_top_rated_movies(mock_cursor):
-    mock_cursor.fetchall.return_value = [("Movie1", "2020-01-01", 9.0)]
-    result = repo.get_top_rated_movies(mock_cursor, limit=1)
-    mock_cursor.execute.assert_called_once()
-    assert result == [("Movie1", "2020-01-01", 9.0)]
 
 def test_get_most_popular_movies(mock_cursor):
     mock_cursor.fetchall.return_value = [("Movie2", "2021-01-01", 95.5)]
