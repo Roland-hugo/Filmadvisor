@@ -62,3 +62,26 @@ def test_print_roi_movies(capsys):
     printing.print_roi_movies([])
     captured = capsys.readouterr().out
     assert "No results." in captured
+
+def test_print_top_revenue_movies(capsys):
+    printing.print_top_revenue_movies([("Avatar", "2009-12-18", 2900000000)])
+    captured = capsys.readouterr().out
+
+    assert "Top revenue movies" in captured
+    assert "1. Avatar | Release: 2009-12-18 | Revenue: 2900000000" in captured
+
+    printing.print_top_revenue_movies([])
+    captured = capsys.readouterr().out
+    assert "No results." in captured
+
+
+def test_print_hype_traps(capsys):
+    printing.print_hype_traps([("Movie X", "2020-01-01", 5.2, 88.4)])
+    captured = capsys.readouterr().out
+
+    assert "Hype traps" in captured
+    assert "1. Movie X | Release: 2020-01-01 | Rating: 5.2 | Popularity: 88.4" in captured
+
+    printing.print_hype_traps([])
+    captured = capsys.readouterr().out
+    assert "No results." in captured
