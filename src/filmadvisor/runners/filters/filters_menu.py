@@ -22,13 +22,22 @@ def _show_current_filters(f: FilmFilters):
 
 def _ask_int(prompt: str):
     s = input(prompt).strip()
-    return int(s) if s else None
+    if not s:
+        return None
+    try:
+        return int(s)
+    except ValueError:
+        return None
 
 
 def _ask_float(prompt: str):
     s = input(prompt).strip()
-    return float(s) if s else None
-
+    if not s:
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
 
 def _ask_list(prompt: str):
     s = input(prompt).strip()
