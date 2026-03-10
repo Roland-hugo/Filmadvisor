@@ -71,3 +71,26 @@ def get_best_roi(cursor, limit=10):
         LIMIT %s;
     """, (limit,))
     return cursor.fetchall()
+
+def get_top_revenue_movies(cursor, limit=10):
+    cursor.execute("""
+        SELECT title, release_date, revenue
+        FROM films
+        WHERE revenue IS NOT NULL AND revenue > 0
+        ORDER BY revenue DESC, title ASC
+        LIMIT %s;
+    """, (limit,))
+    return cursor.fetchall()
+
+def get_hype_traps(cursor, limit=10):
+    cursor.execute("""
+        SELECT title, release_date, vote_average, popularity
+        FROM films
+        WHERE vote_average IS NOT NULL
+          AND popularity IS NOT NULL
+          AND popularity >= 70
+          AND vote_average < 6
+        ORDER BY popularity DESC, vote_average ASC
+        LIMIT %s;
+    """, (limit,))
+    return cursor.fetchall()

@@ -16,7 +16,7 @@ def test_average_rating(monkeypatch, mock_cursor):
     monkeypatch.setattr(menu, "print_single_stat", mock_print)
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["1", "8"])  # "1" pour average rating, "8" pour back
+    inputs = iter(["1", "10"])  # "1" pour average rating, "10" pour back
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -32,7 +32,7 @@ def test_average_runtime(monkeypatch, mock_cursor):
     monkeypatch.setattr(menu, "print_single_stat", mock_print)
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["2", "8"])
+    inputs = iter(["2", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -48,7 +48,7 @@ def test_movies_count_by_year(monkeypatch, mock_cursor):
     monkeypatch.setattr(menu, "print_movies_count_by_year", mock_print)
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["5", "8"])
+    inputs = iter(["5", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -64,7 +64,7 @@ def test_most_popular_movies(monkeypatch, mock_cursor):
     monkeypatch.setattr(menu, "print_most_popular_movies", mock_print)
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["6", "8"])
+    inputs = iter(["6", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -80,7 +80,7 @@ def test_best_roi(monkeypatch, mock_cursor):
     monkeypatch.setattr(menu, "print_roi_movies", mock_print)
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["7", "8"])
+    inputs = iter(["7", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -91,7 +91,7 @@ def test_invalid_choice(monkeypatch, capsys, mock_cursor):
     mock_exit = Mock()
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["9", "8"])
+    inputs = iter(["11", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
