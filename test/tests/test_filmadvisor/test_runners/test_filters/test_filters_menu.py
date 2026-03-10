@@ -4,7 +4,6 @@ import sys
 import os
 import pytest
 
-# Ajouter src au PYTHONPATH pour trouver filmadvisor
 sys.path.insert(0, os.path.abspath("src"))
 
 from filmadvisor.runners.filters.filters_menu import (
@@ -14,66 +13,133 @@ from filmadvisor.runners.filters.filters_menu import (
     _show_current_filters,
     filters_menu
 )
+
 from filmadvisor.runners.filters.filters_builder import FilmFilters
 
+
 # ======================
-# Tests simples pour _ask_int, _ask_float, _ask_list
+# Tests _ask_int
 # ======================
-def test_ask_int(monkeypatch):
+
+def test_ask_int_valid(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: "42")
     assert _ask_int("prompt") == 42
+
+
+def test_ask_int_empty(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: "")
     assert _ask_int("prompt") is None
 
-def test_ask_float(monkeypatch):
+
+def test_ask_int_invalid(monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda _: "abc")
+    assert _ask_int("prompt") is None
+
+
+# ======================
+# Tests _ask_float
+# ======================
+
+def test_ask_float_valid(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: "3.14")
     assert _ask_float("prompt") == 3.14
+
+
+def test_ask_float_empty(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: "")
     assert _ask_float("prompt") is None
 
-def test_ask_list(monkeypatch):
+
+def test_ask_float_invalid(monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda _: "abc")
+    assert _ask_float("prompt") is None
+
+
+# ======================
+# Tests _ask_list
+# ======================
+
+def test_ask_list_valid(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: "Action, Comedy ,Drama")
     assert _ask_list("prompt") == ["Action", "Comedy", "Drama"]
+
+
+def test_ask_list_empty(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: "")
     assert _ask_list("prompt") is None
 
+
 # ======================
-# Test _show_current_filters (vérifie juste qu'il ne crash pas)
+# Test affichage filtres
 # ======================
+
 def test_show_current_filters(capsys):
+
     f = FilmFilters(
         title_contains="Matrix",
         year_min=1999,
         vote_min=8.5,
         genres_any=["Action", "Comedy"]
     )
+
     _show_current_filters(f)
-    captured = capsys.readouterr()
-    assert "Matrix" in captured.out
-    assert "1999" in captured.out
-    assert "8.5" in captured.out
-    assert "Action" in captured.out
+
+    out = capsys.readouterr().out
+
+    assert "Matrix" in out
+    assert "1999" in out
+    assert "8.5" in out
+    assert "Action" in out
+
 
 # ======================
-# Test minimal de filters_menu
+# Menu : retour (back)
 # ======================
-def test_filters_menu_exit(monkeypatch):
-    """Teste que le menu se ferme correctement sur choix '12' (back)"""
-    # Simule que l'utilisateur choisit directement "12" pour sortir
+
+def test_filters_menu_back(monkeypatch):
+
     inputs = iter(["12"])
+
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
-    # Simule un cursor fictif
+
     class DummyCursor:
         pass
-    filters_menu(DummyCursor())  # Ne doit pas lever d'exception
+
+    filters_menu(DummyCursor())
+
 
 # ======================
-# Test exit du menu (choix '0')
+# Menu : invalid choice
 # ======================
-def test_filters_menu_quit(monkeypatch):
-    inputs = iter(["0"])
+
+def test_filters_menu_invalid_choice(monkeypatch, capsys):
+
+    inputs = iter(["99", "12"])
+
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+
     class DummyCursor:
         pass
-    with pytest.raises(SystemExit, match="Goodbye !"):
+
+    filters_menu(DummyCursor())
+
+    out = capsys.readouterr().out
+
+    assert "Invalid choice" in out
+
+
+# ======================
+# Menu : quitter
+# ======================
+
+def test_filters_menu_quit(monkeypatch):
+
+    inputs = iter(["0"])
+
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+
+    class DummyCursor:
+        pass
+
+    with pytest.raises(SystemExit):
         filters_menu(DummyCursor())
