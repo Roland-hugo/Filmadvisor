@@ -1,5 +1,7 @@
 import pytest
+
 from unittest.mock import Mock
+
 import filmadvisor.data_acces.utils as db
 
 
