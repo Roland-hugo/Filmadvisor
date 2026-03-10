@@ -61,4 +61,4 @@ def print_roi_movies(results):
         return
 
     for i, (title, release_date, budget, revenue, roi) in enumerate(results, start=1):
-        print(f"{i}. {title} | Release: {release_date} | Budget: {budget} | Revenue: {revenue} | ROI: {roi}")
+print(f"{i}. {title} | Release: {release_date} | Budget: {budget} | Revenue: {revenue} | ROI: {roi:.2f}")
