@@ -19,7 +19,7 @@ def menu():
             print("1. Rankings Basic")
             print("2. Search Movies by title")
             print("3. Advanced Filters")
-            print("4. Analyses & statistiques")
+            print("4. Analytics")
             print("5. Random Suggestion")
             print("0. Quit")
 

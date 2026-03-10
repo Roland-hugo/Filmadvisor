@@ -1,12 +1,12 @@
 import os
 
-# Dossier racine du projet (automatique)
+# Project root directory (automatic)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Chemin vers le dossier data
+# Path to the data folder
 DATA_PATH = os.path.join(BASE_DIR, "data")
 
-# Chemin complet vers la base SQLite
+# Full path to the SQLite database
 DB_PATH = os.path.join(DATA_PATH, "movies.db")
 
 API_BASE_URL = "https://api.themoviedb.org/3"

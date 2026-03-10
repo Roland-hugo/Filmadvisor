@@ -5,22 +5,22 @@ from filmadvisor.runners.menu import menu
 
 def main():
 
-    # Création de la table si elle n'existe pas
+    # Create the table if it does not exist
     create_db_if_needed()
 
-    # Connexion + création table si besoin
+    # Connect and create the table if needed
     conn, cursor = create_db()
 
-    # Vérifie si la table contient déjà des films
+    # Check if the table already contains movies
     cursor.execute("SELECT COUNT(*) FROM films")
     nb_films = cursor.fetchone()[0]    
 
     if nb_films == 0:
-        print("Base vide, téléchargement des films...")
+        print("Database is empty, downloading movies...")
         movies = fetch_movies()
         insert_movies(cursor, conn, movies)
     else:
-        print("La base contient déjà des films.")
+        print("Database already contains films.")
 
     cursor.close()
     conn.close()
