@@ -1,5 +1,6 @@
 from unittest.mock import Mock
 import filmadvisor.runners.menu as menu_module
+import builtins
 
 
 def _setup_common(monkeypatch):
@@ -24,7 +25,9 @@ def test_menu_choice_1_calls_rankings_basic_menu(monkeypatch):
     monkeypatch.setattr(menu_module, "analytics_menu", Mock())
     monkeypatch.setattr(menu_module, "RandomMovieSuggestion", Mock())
 
-    monkeypatch.setattr(menu_module, "input", Mock(side_effect=["1", "0"]))
+    # Patch correct de input
+    inputs = iter(["1", "0"])
+    monkeypatch.setattr(builtins, "input", lambda _: next(inputs))
 
     menu_module.menu()
 
@@ -43,7 +46,8 @@ def test_menu_choice_2_calls_search_by_title(monkeypatch):
     monkeypatch.setattr(menu_module, "analytics_menu", Mock())
     monkeypatch.setattr(menu_module, "RandomMovieSuggestion", Mock())
 
-    monkeypatch.setattr(menu_module, "input", Mock(side_effect=["2", "0"]))
+    inputs = iter(["2", "0"])
+    monkeypatch.setattr(builtins, "input", lambda _: next(inputs))
 
     menu_module.menu()
 
@@ -62,7 +66,8 @@ def test_menu_choice_3_calls_filters_menu(monkeypatch):
     monkeypatch.setattr(menu_module, "analytics_menu", Mock())
     monkeypatch.setattr(menu_module, "RandomMovieSuggestion", Mock())
 
-    monkeypatch.setattr(menu_module, "input", Mock(side_effect=["3", "0"]))
+    inputs = iter(["3", "0"])
+    monkeypatch.setattr(builtins, "input", lambda _: next(inputs))
 
     menu_module.menu()
 
@@ -81,7 +86,8 @@ def test_menu_choice_4_calls_analytics_menu(monkeypatch):
     monkeypatch.setattr(menu_module, "analytics_menu", mock_analytics_menu)
     monkeypatch.setattr(menu_module, "RandomMovieSuggestion", Mock())
 
-    monkeypatch.setattr(menu_module, "input", Mock(side_effect=["4", "0"]))
+    inputs = iter(["4", "0"])
+    monkeypatch.setattr(builtins, "input", lambda _: next(inputs))
 
     menu_module.menu()
 
@@ -109,7 +115,8 @@ def test_menu_choice_5_prints_random_movie(monkeypatch, capsys):
     monkeypatch.setattr(menu_module, "analytics_menu", Mock())
     monkeypatch.setattr(menu_module, "RandomMovieSuggestion", mock_random_movie_suggestion_class)
 
-    monkeypatch.setattr(menu_module, "input", Mock(side_effect=["5", "0"]))
+    inputs = iter(["5", "0"])
+    monkeypatch.setattr(builtins, "input", lambda _: next(inputs))
 
     menu_module.menu()
 
@@ -135,7 +142,8 @@ def test_menu_choice_5_with_no_movie(monkeypatch, capsys):
     monkeypatch.setattr(menu_module, "analytics_menu", Mock())
     monkeypatch.setattr(menu_module, "RandomMovieSuggestion", mock_random_movie_suggestion_class)
 
-    monkeypatch.setattr(menu_module, "input", Mock(side_effect=["5", "0"]))
+    inputs = iter(["5", "0"])
+    monkeypatch.setattr(builtins, "input", lambda _: next(inputs))
 
     menu_module.menu()
 
@@ -154,7 +162,8 @@ def test_menu_invalid_choice_then_quit(monkeypatch, capsys):
     monkeypatch.setattr(menu_module, "analytics_menu", Mock())
     monkeypatch.setattr(menu_module, "RandomMovieSuggestion", Mock())
 
-    monkeypatch.setattr(menu_module, "input", Mock(side_effect=["99", "0"]))
+    inputs = iter(["99", "0"])
+    monkeypatch.setattr(builtins, "input", lambda _: next(inputs))
 
     menu_module.menu()
 
@@ -174,7 +183,8 @@ def test_menu_choice_0_quits(monkeypatch, capsys):
     monkeypatch.setattr(menu_module, "analytics_menu", Mock())
     monkeypatch.setattr(menu_module, "RandomMovieSuggestion", Mock())
 
-    monkeypatch.setattr(menu_module, "input", Mock(side_effect=["0"]))
+    inputs = iter(["0"])
+    monkeypatch.setattr(builtins, "input", lambda _: next(inputs))
 
     menu_module.menu()
 
