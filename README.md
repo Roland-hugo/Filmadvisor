@@ -175,7 +175,7 @@ When you launch the application, the main menu appears:
 1. Rankings Basic
 2. Search movies by title
 3. Advanced filters
-4. Analyses & statistics
+4. Statistics
 5. Random suggestion
 0. Quit
 ```
@@ -280,7 +280,7 @@ Contributors:
 
 - Samuel SIDOLI  
 - Manel BENHAMMA  
-- Rim EL-MAJIDI-EL-ALAOUI  
+- Rim EL MAJIDI EL ALAOUI  
 - Hugo RONALD  
 - Miki PAAGALUA HENRY  
 
