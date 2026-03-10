@@ -45,15 +45,6 @@ def get_movies_count_by_year(cursor):
     return cursor.fetchall()
 
 
-def get_top_rated_movies(cursor, limit=10):
-    cursor.execute("""
-        SELECT title, release_date, vote_average
-        FROM films
-        WHERE vote_average IS NOT NULL
-        ORDER BY vote_average DESC, title ASC
-        LIMIT %s;
-    """, (limit,))
-    return cursor.fetchall()
 
 
 def get_most_popular_movies(cursor, limit=10):
