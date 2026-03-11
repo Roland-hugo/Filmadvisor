@@ -2,7 +2,6 @@ import sys
 import os
 import pytest
 
-# Ajouter src au PYTHONPATH
 sys.path.insert(0, os.path.abspath("src"))
 
 from filmadvisor.runners.filters.filters_menu import (
@@ -17,7 +16,6 @@ from filmadvisor.runners.filters.filters_builder import FilmFilters
 
 
 # ======================
-# Tests _ask_int
 # ======================
 
 def test_ask_int_valid(monkeypatch):
@@ -36,7 +34,6 @@ def test_ask_int_invalid(monkeypatch):
 
 
 # ======================
-# Tests _ask_float
 # ======================
 
 def test_ask_float_valid(monkeypatch):
@@ -55,7 +52,6 @@ def test_ask_float_invalid(monkeypatch):
 
 
 # ======================
-# Tests _ask_list
 # ======================
 
 def test_ask_list_valid(monkeypatch):
@@ -74,7 +70,6 @@ def test_ask_list_single(monkeypatch):
 
 
 # ======================
-# Test affichage filtres
 # ======================
 
 def test_show_current_filters(capsys):
@@ -97,7 +92,6 @@ def test_show_current_filters(capsys):
 
 
 # ======================
-# Menu : retour (back)
 # ======================
 
 def test_filters_menu_back(monkeypatch):
@@ -113,7 +107,6 @@ def test_filters_menu_back(monkeypatch):
 
 
 # ======================
-# Menu : invalid choice
 # ======================
 
 def test_filters_menu_invalid_choice(monkeypatch, capsys):
@@ -132,7 +125,6 @@ def test_filters_menu_invalid_choice(monkeypatch, capsys):
 
 
 # ======================
-# Menu : quitter
 # ======================
 
 def test_filters_menu_quit(monkeypatch):
@@ -149,13 +141,12 @@ def test_filters_menu_quit(monkeypatch):
 
 
 # ======================
-# Menu : modifier year_min
 # ======================
 
 def test_filters_menu_set_year_min(monkeypatch):
 
     inputs = iter([
-        "2",      # choisir year
+        "2",      # choice year
         "2000",   # year_min
         "",       # year_max
         "12"      # back
@@ -170,7 +161,6 @@ def test_filters_menu_set_year_min(monkeypatch):
 
 
 # ======================
-# Menu : modifier vote_min
 # ======================
 
 def test_filters_menu_set_vote_min(monkeypatch):
@@ -191,7 +181,6 @@ def test_filters_menu_set_vote_min(monkeypatch):
 
 
 # ======================
-# Menu : afficher filtres
 # ======================
 
 def test_filters_menu_show_filters(monkeypatch):
@@ -215,7 +204,6 @@ def test_filters_menu_show_filters(monkeypatch):
     filters_menu(DummyCursor())
 
 # ======================
-# Menu : reset filters
 # ======================
 
 def test_filters_menu_reset(monkeypatch):

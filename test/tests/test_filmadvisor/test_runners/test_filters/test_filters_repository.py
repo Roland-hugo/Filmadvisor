@@ -9,27 +9,21 @@ from filmadvisor.runners.filters.filters_builder import FilmFilters
 # Minimal test for search_films
 # ======================
 def test_search_films_basic():
-    # Création d'un cursor fictif
     mock_cursor = MagicMock()
     
-    # Simule fetchall() de la DB
     mock_cursor.fetchall.return_value = [
         (1, "Matrix", "1999-03-31", 8.7, 200.0, 63000000, 460000000, 136, "Action,Sci-Fi")
     ]
     
-    # Filtre vide
     f = FilmFilters()
     result = search_films(mock_cursor, f)
     
-    # Vérifie que cursor.execute a été appelé
     assert mock_cursor.execute.called
-    # Vérifie que fetchall retourne bien notre résultat simulé
     assert result == [
         (1, "Matrix", "1999-03-31", 8.7, 200.0, 63000000, 460000000, 136, "Action,Sci-Fi")
     ]
 
 # ======================
-# Test avec plusieurs filtres
 # ======================
 def test_search_films_with_filters():
     mock_cursor = MagicMock()
@@ -55,19 +49,15 @@ def test_search_films_with_filters():
 
     search_films(mock_cursor, f, sort_by="vote_average", sort_dir="ASC")
     
-    # Vérifie que cursor.execute a été appelé
     assert mock_cursor.execute.called
     
-    # Récupère la requête SQL utilisée
     sql_arg, params_arg = mock_cursor.execute.call_args[0]
     
-    # Vérifie que certains filtres sont bien dans la requête
     assert "LOWER(title) LIKE %s" in sql_arg
     assert "EXTRACT(YEAR FROM release_date) >= %s" in sql_arg
     assert "vote_average >= %s" in sql_arg
-    assert "(" in sql_arg and "OR" in sql_arg  # vérifie le filtre genres_any
+    assert "(" in sql_arg and "OR" in sql_arg  
     
-    # Vérifie que les paramètres sont corrects
     assert "%matrix%" in params_arg
     assert 1999 in params_arg
     assert 2000 in params_arg
@@ -87,7 +77,6 @@ def test_search_films_with_filters():
     assert 0 in params_arg
 
 # ======================
-# Test que sort_by et sort_dir sont corrects
 # ======================
 def test_search_films_sort_defaults_and_invalid():
     mock_cursor = MagicMock()
@@ -95,18 +84,15 @@ def test_search_films_sort_defaults_and_invalid():
     
     f = FilmFilters()
     
-    # Sort valide
     search_films(mock_cursor, f, sort_by="vote_average", sort_dir="ASC")
     sql_arg, _ = mock_cursor.execute.call_args[0]
     assert "ORDER BY vote_average ASC" in sql_arg
     
-    # Sort invalide -> doit revenir à popularity DESC
     search_films(mock_cursor, f, sort_by="invalid", sort_dir="WRONG")
     sql_arg, _ = mock_cursor.execute.call_args[0]
     assert "ORDER BY popularity DESC" in sql_arg
 
 # ----------------------------
-# Test résultat vide
 # ----------------------------
 def test_search_films_empty_result():
     mock_cursor = MagicMock()
@@ -116,7 +102,6 @@ def test_search_films_empty_result():
     assert result == []
 
 # ----------------------------
-# Test limites et offset
 # ----------------------------
 def test_search_films_limit_offset():
     mock_cursor = MagicMock()
