@@ -245,27 +245,34 @@ projet-sep0803/
 │           │   │   ├── __init__.py
 │           │   │   └── test_movies_loaders.py
 │           │   ├── test_schemas/
+│           │   │   ├── __init__.py
 │           │   │   └── test_movies_schemas.py
 │           │   ├── test_tables/
+│           │   │   ├── __init__.py
 │           │   │   └── test_movies_tables.py
 │           │   └── test_utils/
+│           │       ├── __init__.py
 │           │       └── test_utils.py
 │           └── test_runners/
 │               ├── __init__.py
 │               ├── test_menu.py
 │               ├── test_filters/
+│               │   ├── __init__.py
 │               │   ├── test_filters_builders.py
 │               │   ├── test_filters_menu.py
 │               │   ├── test_filters_repository.py
 │               │   └── test_printing.py
 │               ├── test_random/
+│               │   ├── __init__.py
 │               │   └── test_random.py
 │               ├── test_rankings_basic/
+│               │   ├── __init__.py
 │               │   └── test_ranking_basic.py
 │               ├── test_search_by_title/
 │               │   ├── __init__.py
 │               │   └── test_search_by_title.py
 │               └── test_statistical_analytics/
+│                   ├── __init__.py
 │                   ├── test_analystics_printing.py
 │                   ├── test_analytics_menu.py
 │                   └── test_analytics_repository.py
