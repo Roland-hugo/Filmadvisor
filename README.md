@@ -188,52 +188,89 @@ Select an option by typing the corresponding number.
 
 ```
 projet-sep0803/
-├── src/filmadvisor/
-│
-│   ├── __main__.py
-│   ├── __init__.py
-│
-│   ├── config/
-│   │   ├── constants.py
-│   │   └── settings.py
-│
-│   ├── data_acces/
-│   │   ├── utils.py
-│   │
-│   │   ├── loaders/
-│   │   │   └── movies_loaders.py
-│   │
-│   │   ├── schemas/
-│   │   │   └── movies_schemas.py
-│   │
-│   │   └── tables/
-│   │       └── movies_tables.py
-│
-│   └── runners/
-│
-│       ├── menu.py
-│
-│       ├── rankings_basic/
-│       │   └── rankings_basic_menu.py
-│
-│       ├── search_by_title/
-│       │   └── movies_search_by_title.py
-│
-│       ├── filters/
-│       │   ├── filters_menu.py
-│       │   ├── filters_builder.py
-│       │   ├── filters_repository.py
-│       │   └── printing.py
-│
-│       ├── statistical_analytics/
-│       │   ├── analytics_menu.py
-│       │   ├── analytics_printing.py
-│       │   └── analytics_repository.py
-│
-│       └── random_movie_suggestion/
-│           └── random_movie_suggestion.py
-│
+├── src/
+│   └── filmadvisor/
+│       ├── __init__.py
+│       ├── __main__.py
+│       ├── config/
+│       │   ├── __init__.py
+│       │   ├── constants.py
+│       │   └── settings.py
+│       ├── data/
+│       │   └── movies.db
+│       ├── data_acces/
+│       │   ├── __init__.py
+│       │   ├── utils.py
+│       │   ├── loaders/
+│       │   │   ├── __init__.py
+│       │   │   └── movies_loaders.py
+│       │   ├── schemas/
+│       │   │   ├── __init__.py
+│       │   │   └── movies_schemas.py
+│       │   └── tables/
+│       │       ├── __init__.py
+│       │       └── movies_tables.py
+│       └── runners/
+│           ├── menu.py
+│           ├── filters/
+│           │   ├── __init__.py
+│           │   ├── filters_builder.py
+│           │   ├── filters_menu.py
+│           │   ├── filters_repository.py
+│           │   └── printing.py
+│           ├── rankings_basic/
+│           │   ├── __init__.py
+│           │   └── rankings_basic_menu.py
+│           ├── random_movie_suggestion/
+│           │   ├── __init__.py
+│           │   └── random_movie_suggestion.py
+│           ├── search_by_title/
+│           │   ├── __init__.py
+│           │   └── movies_search_by_title.py
+│           └── statistical_analytics/
+│               ├── __init__.py
+│               ├── analytics_menu.py
+│               ├── analytics_printing.py
+│               └── analytics_repository.py
+├── test/
+│   └── tests/
+│       ├── __init__.py
+│       ├── conftest.py
+│       └── test_filmadvisor/
+│           ├── __init__.py
+│           ├── test_main.py
+│           ├── test_data_acces/
+│           │   ├── __init__.py
+│           │   ├── test_loaders/
+│           │   │   ├── __init__.py
+│           │   │   └── test_movies_loaders.py
+│           │   ├── test_schemas/
+│           │   │   └── test_movies_schemas.py
+│           │   ├── test_tables/
+│           │   │   └── test_movies_tables.py
+│           │   └── test_utils/
+│           │       └── test_utils.py
+│           └── test_runners/
+│               ├── __init__.py
+│               ├── test_menu.py
+│               ├── test_filters/
+│               │   ├── test_filters_builders.py
+│               │   ├── test_filters_menu.py
+│               │   ├── test_filters_repository.py
+│               │   └── test_printing.py
+│               ├── test_random/
+│               │   └── test_random.py
+│               ├── test_rankings_basic/
+│               │   └── test_ranking_basic.py
+│               ├── test_search_by_title/
+│               │   ├── __init__.py
+│               │   └── test_search_by_title.py
+│               └── test_statistical_analytics/
+│                   ├── test_analystics_printing.py
+│                   ├── test_analytics_menu.py
+│                   └── test_analytics_repository.py
 ├── pyproject.toml
+├── poetry.lock
 ├── requirements.txt
 ├── .pre-commit-config.yaml
 └── README.md
