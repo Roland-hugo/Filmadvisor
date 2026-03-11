@@ -16,7 +16,7 @@ def test_average_rating(monkeypatch, mock_cursor):
     monkeypatch.setattr(menu, "print_single_stat", mock_print)
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["1", "10"])  # "1" pour average rating, "10" pour back
+    inputs = iter(["1", "8"])  # "1" for average rating, "8" for back
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -107,7 +107,7 @@ def test_sys_exit(monkeypatch, mock_cursor):
     inputs = iter(["0"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
-    # pytest doit s'attendre à SystemExit
+    # pytest should expect SystemExit
     import pytest
     with pytest.raises(SystemExit):
         menu.analytics_menu(mock_cursor)

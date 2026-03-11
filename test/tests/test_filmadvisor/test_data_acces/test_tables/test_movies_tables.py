@@ -5,12 +5,12 @@ from filmadvisor.data_acces.tables.movies_tables import CREATE_TABLE_FILMS
 
 
 def test_create_table_films_type():
-    """Vérifie que CREATE_TABLE_FILMS est une chaîne de caractères"""
+    """Check that CREATE_TABLE_FILMS is a string"""
     assert isinstance(CREATE_TABLE_FILMS, str)
 
 
 def test_create_table_films_content():
-    """Vérifie que la requête contient toutes les colonnes attendues"""
+    """Check that the query contains all expected columns"""
     expected_columns = [
         "id INTEGER PRIMARY KEY",
         "title TEXT",
@@ -28,14 +28,14 @@ def test_create_table_films_content():
 
 
 def test_create_table_films_syntax():
-    """Vérifie que la requête commence par CREATE TABLE"""
+    """Check that the query starts with CREATE TABLE"""
     assert CREATE_TABLE_FILMS.strip().upper().startswith("CREATE TABLE")
 
 
 def test_create_table_films_executes():
     """
-    Vérifie que la requête s'exécute correctement dans une base SQLite en mémoire
-    et que toutes les colonnes sont créées.
+    Check that the query executes correctly in an in-memory SQLite database
+    and that all columns are created.
     """
     conn = sqlite3.connect(":memory:")
     cursor = conn.cursor()
