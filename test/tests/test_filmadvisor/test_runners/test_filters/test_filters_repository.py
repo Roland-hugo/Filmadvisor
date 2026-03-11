@@ -103,7 +103,7 @@ def test_search_films_sort_defaults_and_invalid():
     # Sort invalide -> doit revenir à popularity DESC
     search_films(mock_cursor, f, sort_by="invalid", sort_dir="WRONG")
     sql_arg, _ = mock_cursor.execute.call_args[0]
-    assert expected_order in sql_arg
+    assert "ORDER BY popularity DESC" in sql_arg
 
 # ----------------------------
 # Test résultat vide

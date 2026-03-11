@@ -16,7 +16,7 @@ def test_average_rating(monkeypatch, mock_cursor):
     monkeypatch.setattr(menu, "print_single_stat", mock_print)
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["1", "8"])  # "1" for average rating, "8" for back
+    inputs = iter(["1", "10"])  # "1" for average rating, "8" for back
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -140,6 +140,7 @@ def test_hype_traps(monkeypatch, mock_cursor):
 
     inputs = iter(["9", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    
 
     menu.analytics_menu(mock_cursor)
     mock_data.assert_called_once_with(mock_cursor)
