@@ -12,7 +12,6 @@ from filmadvisor.runners.filters.filters_builder import (
 )
 
 # ======================
-# Tests unitaires simples
 # ======================
 
 def test_filmfilters_defaults():
@@ -23,42 +22,33 @@ def test_filmfilters_defaults():
     assert filters.genres_any is None
 
 # ======================
-# Tests pour les fonctions ask_*
 # ======================
 
 def test_ask_int(monkeypatch):
-    # Simule input "42"
     monkeypatch.setattr("builtins.input", lambda _: "42")
     assert ask_int("prompt") == 42
     
-    # Simule input vide
     monkeypatch.setattr("builtins.input", lambda _: "")
     assert ask_int("prompt") is None
 
 def test_ask_float(monkeypatch):
-    # Simule input "3.14"
     monkeypatch.setattr("builtins.input", lambda _: "3.14")
     assert ask_float("prompt") == 3.14
     
-    # Simule input vide
     monkeypatch.setattr("builtins.input", lambda _: "")
     assert ask_float("prompt") is None
 
 def test_ask_list(monkeypatch):
-    # Simule input "Action, Comedy ,Drama"
     monkeypatch.setattr("builtins.input", lambda _: "Action, Comedy ,Drama")
     assert ask_list("prompt") == ["Action", "Comedy", "Drama"]
     
-    # Simule input vide
     monkeypatch.setattr("builtins.input", lambda _: "")
     assert ask_list("prompt") is None
 
 # ======================
-# Test build_filters_from_cli
 # ======================
 
 def test_build_filters_from_cli(monkeypatch):
-    # Liste des réponses simulées pour chaque input dans l'ordre
     inputs = iter([
         "Matrix",  # title_contains
         "1999",    # year_min
