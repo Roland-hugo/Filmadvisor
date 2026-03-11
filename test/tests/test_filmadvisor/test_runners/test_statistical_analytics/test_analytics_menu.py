@@ -32,7 +32,7 @@ def test_average_runtime(monkeypatch, mock_cursor):
     monkeypatch.setattr(menu, "print_single_stat", mock_print)
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["2", "8"])
+    inputs = iter(["2", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -48,7 +48,7 @@ def test_movies_count_by_year(monkeypatch, mock_cursor):
     monkeypatch.setattr(menu, "print_movies_count_by_year", mock_print)
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["5", "8"])
+    inputs = iter(["5", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -64,7 +64,7 @@ def test_most_popular_movies(monkeypatch, mock_cursor):
     monkeypatch.setattr(menu, "print_most_popular_movies", mock_print)
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["6", "8"])
+    inputs = iter(["6", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -80,7 +80,7 @@ def test_best_roi(monkeypatch, mock_cursor):
     monkeypatch.setattr(menu, "print_roi_movies", mock_print)
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["7", "8"])
+    inputs = iter(["7", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -91,7 +91,7 @@ def test_invalid_choice(monkeypatch, capsys, mock_cursor):
     mock_exit = Mock()
     monkeypatch.setattr(menu.sys, "exit", mock_exit)
 
-    inputs = iter(["9", "8"])
+    inputs = iter(["11", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     menu.analytics_menu(mock_cursor)
@@ -111,3 +111,36 @@ def test_sys_exit(monkeypatch, mock_cursor):
     import pytest
     with pytest.raises(SystemExit):
         menu.analytics_menu(mock_cursor)
+
+def test_top_revenue_movies(monkeypatch, mock_cursor):
+    mock_data = Mock(return_value=[("Avatar", "2009-12-18", 2900000000)])
+    mock_print = Mock()
+    mock_exit = Mock()
+
+    monkeypatch.setattr(menu, "get_top_revenue_movies", mock_data)
+    monkeypatch.setattr(menu, "print_top_revenue_movies", mock_print)
+    monkeypatch.setattr(menu.sys, "exit", mock_exit)
+
+    inputs = iter(["8", "10"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+
+    menu.analytics_menu(mock_cursor)
+    mock_data.assert_called_once_with(mock_cursor)
+    mock_print.assert_called_once_with([("Avatar", "2009-12-18", 2900000000)])
+
+
+def test_hype_traps(monkeypatch, mock_cursor):
+    mock_data = Mock(return_value=[("Movie X", "2020-01-01", 5.2, 88.4)])
+    mock_print = Mock()
+    mock_exit = Mock()
+
+    monkeypatch.setattr(menu, "get_hype_traps", mock_data)
+    monkeypatch.setattr(menu, "print_hype_traps", mock_print)
+    monkeypatch.setattr(menu.sys, "exit", mock_exit)
+
+    inputs = iter(["9", "10"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+
+    menu.analytics_menu(mock_cursor)
+    mock_data.assert_called_once_with(mock_cursor)
+    mock_print.assert_called_once_with([("Movie X", "2020-01-01", 5.2, 88.4)])

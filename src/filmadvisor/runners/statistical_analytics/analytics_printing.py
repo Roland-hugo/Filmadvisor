@@ -49,3 +49,27 @@ def print_roi_movies(results):
 
     for i, (title, release_date, budget, revenue, roi) in enumerate(results, start=1):
         print(f"{i}. {title} | Release: {release_date} | Budget: {budget} | Revenue: {revenue} | ROI: {roi:.2f}")
+
+def print_top_revenue_movies(results):
+    print("\n" + "=" * 50)
+    print("Top revenue movies")
+    print("=" * 50)
+
+    if not results:
+        print("No results.")
+        return
+
+    for i, (title, release_date, revenue) in enumerate(results, start=1):
+        print(f"{i}. {title} | Release: {release_date} | Revenue: {revenue}")
+
+def print_hype_traps(results):
+    print("\n" + "=" * 50)
+    print("Hype traps")
+    print("=" * 50)
+
+    if not results:
+        print("No results.")
+        return
+
+    for i, (title, release_date, rating, popularity) in enumerate(results, start=1):
+        print(f"{i}. {title} | Release: {release_date} | Rating: {rating} | Popularity: {popularity}")
