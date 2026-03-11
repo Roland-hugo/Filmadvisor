@@ -140,6 +140,7 @@ def test_hype_traps(monkeypatch, mock_cursor):
 
     inputs = iter(["9", "10"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    
 
     menu.analytics_menu(mock_cursor)
     mock_data.assert_called_once_with(mock_cursor)
